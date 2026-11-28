@@ -1528,7 +1528,7 @@ if(CURL)fetch(CURL+(CURL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store
 <script>
 (()=>{
 /* ===== PASTE your Google Apps Script web-app URL below ===== */
-const API="https://script.google.com/macros/s/AKfycbwkI5K6rYuLm8eGiiKyDAK4kdC649JeakT44glp74xd_acoi9gcznD77HPhIazhyXuV/exec",POLL=20000;
+const API="https://script.google.com/macros/s/AKfycbzihQo7FVqxW2hBiUTqkJmf0jWoBtQVSucBsF_KVwFwrm10Ew99UjTRYASnXCEWDqW0mA/exec",POLL=20000;
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ok=!/PASTE/.test(API),api=(b,ka)=>ok?fetch(API,{method:'POST',body:JSON.stringify(b),keepalive:!!ka}).then(r=>r.json()).catch(()=>({ok:false,err:'net'})):Promise.resolve({ok:false,err:'net'});
 let VER='',TOK=sessionStorage.getItem('sl_tok')||'',EDIT=0,READY=false,dirty=0;
