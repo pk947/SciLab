@@ -583,10 +583,66 @@ const D1=mkDist({n:['Simple Distillation','සරල ආසවනය'],
 th:['Heating vaporises the lower-boiling component; the vapour is cooled in a water-cooled condenser and collected as distillate. Use it to separate a liquid from a dissolved solid (water from salt water) or liquids whose boiling points differ by more than ~50 °C.'+AP('Apparatus: round-bottom flask, burner, boiling chips, thermometer, condenser, receiver.'),'රත් කළ විට අඩු තාපාංක සංඝටකය වාෂ්ප වී, ජලයෙන් සිසිල් කළ කොන්ඩෙන්සරයේ ඝනීභවනය වී ආසවනය ලෙස එකතු වේ. දියවූ ඝනයකින් ද්‍රවයක් (ලුණු ජලයෙන් ජලය) හෝ තාපාංක 50 °C ට වැඩි වෙනසක් ඇති ද්‍රව වෙන් කිරීමට යොදයි.'+AP('උපකරණ: වටකුරු පතුල් ප්ලාස්කුව, දහන්නාව, තාපාංක ගල්, උෂ්ණත්වමානය, කොන්ඩෙන්සරය, ග්‍රාහකය.')],
 st:[['Put salt water and boiling chips in the flask; fit the thermometer at the side arm.','Turn the condenser water ON (in at the bottom, out at the top).','Heat gently; note the steady vapour temperature (~100 °C).','Collect the distillate; stop before the flask runs dry.'],['ප්ලාස්කුවට ලුණු ජලය හා තාපාංක ගල් දමා, උෂ්ණත්වමානය පැති නළය අසල සවි කරන්න.','සිසිලන ජලය ON කරන්න (පහළින් ඇතුළු, ඉහළින් පිට).','සෙමින් රත් කර ස්ථාවර වාෂ්ප උෂ්ණත්වය (~100 °C) සටහන් කරන්න.','ආසවනය එකතු කරන්න; ප්ලාස්කුව වියළීමට පෙර නවත්වන්න.']],
 ctl:[],bp:s=>100.5,rc:()=>0x5fb8ff,ex:s=>[[['Salt in flask','ප්ලාස්කුවේ ලුණු'],f(3.5/(1-.8*s.d),1)+' %']]});
-const D2=mkDist({n:['Steam Distillation','වාෂ්ප ආසවනය'],
-th:['Water-immiscible, heat-sensitive volatiles (essential oils) distil with steam below 100 °C because the total vapour pressure is the sum of the partial pressures (Dalton). The condensate separates into an oil layer and water (hydrosol).'+AP('Apparatus: flask, plant material, burner, condenser, receiver, separating funnel.'),'ජලයේ මිශ්‍ර නොවන, තාප-සංවේදී වාෂ්පශීලී සංයෝග (සුවඳ තෙල්) 100 °C ට අඩුවෙන් වාෂ්ප සමඟ ආසවනය වේ; මුළු වාෂ්ප පීඩනය ආංශික පීඩනවල එකතුවයි (ඩෝල්ටන්). ඝනීභවනය තෙල් ස්ථරයක් හා ජලයක් ලෙස වෙන් වේ.'+AP('උපකරණ: ප්ලාස්කුව, ශාක ද්‍රව්‍ය, දහන්නාව, කොන්ඩෙන්සරය, ග්‍රාහකය, වෙන්කරන පුනීලය.')],
-st:[['Place plant material and water in the flask.','Start the condenser water, then heat to boiling.','Collect the cloudy distillate; the oil forms a layer.','Separate the oil from the water.'],['ප්ලාස්කුවට ශාක ද්‍රව්‍ය හා ජලය දමන්න.','සිසිලන ජලය අරඹා නටන තෙක් රත් කරන්න.','බොර ආසවනය එකතු කරන්න; තෙල් ස්ථරයක් සෑදේ.','තෙල් ජලයෙන් වෙන් කරන්න.']],
+const D2b=mkDist({n:['Steam Distillation','වාෂ්ප ආසවනය'],
+th:['Water-immiscible, heat-sensitive volatiles (essential oils) distil with steam below 100 °C because the total vapour pressure is the sum of the partial pressures (Dalton). The condensate separates into an oil layer and water (hydrosol).'+AP('Apparatus: steam generator flask, delivery tube, distillation flask with plant material, burner, thermometer, condenser, receiver, separating funnel.'),'ජලයේ මිශ්‍ර නොවන, තාප-සංවේදී වාෂ්පශීලී සංයෝග (සුවඳ තෙල්) 100 °C ට අඩුවෙන් වාෂ්ප සමඟ ආසවනය වේ; මුළු වාෂ්ප පීඩනය ආංශික පීඩනවල එකතුවයි (ඩෝල්ටන්). ඝනීභවනය තෙල් ස්ථරයක් හා ජලයක් ලෙස වෙන් වේ.'+AP('උපකරණ: වාෂ්ප උත්පාදක ප්ලාස්කුව, වාෂ්ප ගෙන යන නළය, ශාක ද්‍රව්‍ය සහිත ආසවන ප්ලාස්කුව, දහන්නාව, උෂ්ණත්වමානය, කොන්ඩෙන්සරය, ග්‍රාහකය, වෙන්කරන පුනීලය.')],
+st:[['Half-fill the steam generator flask with water; put plant material and water in the distillation flask and join them with the delivery tube.','Start the condenser water (in at the bottom, out at the top), then heat the steam generator to boiling.','Steam passes through the plant material; collect the cloudy distillate – the oil forms a layer on top of the hydrosol.','Separate the oil from the water.'],['වාෂ්ප උත්පාදක ප්ලාස්කුවෙන් අඩක් ජලයෙන් පුරවන්න; ආසවන ප්ලාස්කුවට ශාක ද්‍රව්‍ය හා ජලය දමා වාෂ්ප ගෙන යන නළයෙන් සම්බන්ධ කරන්න.','සිසිලන ජලය (පහළින් ඇතුළු වී ඉහළින් පිටවන ලෙස) අරඹා වාෂ්ප උත්පාදකය නටන තෙක් රත් කරන්න.','වාෂ්ප ශාක ද්‍රව්‍ය හරහා ගමන් කරයි; බොර ආසවනය එකතු කරන්න – ජලය (හයිඩ්‍රොසෝල්) මත තෙල් ස්ථරයක් සෑදේ.','තෙල් ජලයෙන් වෙන් කරන්න.']],
 ctl:[{k:'ma',l:['Plant material (g)','ශාක ද්‍රව්‍ය (g)'],min:5,max:30,step:5,v:15,u:' g'}],pl:1,pc:0x3f8f3f,y:.03,sc:1.2,bp:s=>97.5,rc:()=>0xeaf6ff,ex:s=>[[['Oil collected','ලබාගත් තෙල්'],f(s.ma*.03*s.d,2)+' g'],[['Boils below 100 °C','100 °C ට අඩුවෙන් නටයි'],'Dalton ✔']]});
+// ----- steam distillation rig: separate steam generator + distillation flask (per reference diagram)
+function steamRig(b){const GX=-6.4,FX=-1.6,H=4,A=[.7,3.5,0],B=[4.8,2.1,0],BX=4.9,
+P1=[[GX,2.6],[GX,5.0],[-3.0,3.35],[-2.3,2.7],[-1.9,1.3]],P2=[[FX,2.6],[FX,H-.5],A,B];
+const TB=()=>M(0xdbeafe,{transparent:true,opacity:.45,depthWrite:false}),CK=()=>M(0x8b5a2b),
+CAP=()=>new THREE.SphereGeometry(.97,32,16,0,6.283,Math.PI*.6,Math.PI*.4),
+flask=x=>{mesh(new THREE.SphereGeometry(1,32,24),GL,[x,2,0]);cy(.3,.3,H-2.8,GL,[x,(2.8+H)/2,0],0,1);cy(.38,.3,.3,CK(),[x,H+.05,0])},
+jt=(x,y)=>mesh(new THREE.SphereGeometry(.09,10,8),TB(),[x,y,0]);
+return{...b,cam:[0,0,21.5,-.8,2.9],
+init:()=>({...b.init(),T2:25,v2:Array.from({length:26},()=>Math.random()),fb:Array.from({length:14},()=>Math.random())}),
+build(r){const s=this.s,st=STL();s.H=H;s.A=A;s.B=B;gnd(0);
+// burner + tripod under the STEAM GENERATOR flask
+cy(.5,.6,.1,M(0x2563eb),[GX,.05,0]);cy(.1,.1,.5,st,[GX,.3,0]);cy(1.1,1.1,.05,st,[GX,.95,0]);
+for(let i=0;i<3;i++){const a=i*2.09,x=GX+Math.cos(a)*.95,z=Math.sin(a)*.95;pipe([x,0,z],[x,.95,z],.04,st)}
+s.fl=mesh(ug(new THREE.ConeGeometry(.22,.5,12)),FLM(),[GX,.45,0]);s.fl.visible=false;
+// steam generator flask (water only)
+flask(GX);s.gq=mesh(CAP(),M(0x5fb8ff,{transparent:true,opacity:.75,side:2}),[GX,2,0]);
+// delivery tube: up from the generator stopper, over, down to the side arm and dip tube of the distillation flask
+pipe([GX,3.5,0],[GX,5.0,0],.08,TB());jt(GX,5.0);pipe([GX,5.0,0],[-3.0,3.35,0],.08,TB());jt(-3.0,3.35);pipe([-3.0,3.35,0],[-2.3,2.7,0],.08,TB());
+pipe([-2.55,2.95,0],[-2.25,2.65,0],.14,CK());pipe([-2.3,2.7,0],[-1.9,1.3,0],.05,TB());
+// distillation flask (water + plant material), on a support, thermometer in the neck
+cy(.7,.8,.95,M(0x9a6b3c),[FX,.475,0]);flask(FX);s.th=thermo(r,[FX,H-.5,0]);
+s.fq=mesh(CAP(),M(0xa9d89b,{transparent:true,opacity:.7,side:2}),[FX,2,0]);
+for(let i=0;i<14;i++){const o=mesh(new THREE.BoxGeometry(.2,.04,.12),M(0x3f8f3f),[FX+(Math.random()-.5)*1.1,1.2+Math.random()*.4,(Math.random()-.5)*.7]);o.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3)}
+// vapour outlet -> condenser (water in at the lower end, out at the upper end) -> receiving flask
+pipe([FX,H-.5,0],A,.1,TB());pipe(A,B,.32,WJ());pipe(A,B,.1,M(0xffffff,{transparent:true,opacity:.6}));
+const o1=pl_(A,B,.12),i1=pl_(A,B,.88);cy(.06,.06,.5,GL,[o1[0],o1[1]+.4,0]);cy(.06,.06,.5,GL,[i1[0],i1[1]-.4,0]);
+cy(.85,.85,1.6,GL,[BX,.85,0],0,1);cy(.85,.85,.05,GL,[BX,.05,0]);
+s.rv=lq(BX,.08,.8,0,0xeaf6ff);s.rv.scale.y=.001;s.oil=lq(BX,.08,.8,0,0xf5c242);s.oil.scale.y=.001;
+s.dr=[0,1,2].map(()=>mesh(new THREE.SphereGeometry(.05,8,6),M(0x7dd3fc),[B[0],B[1],0]));
+s.bb=PT(30,0xffffff,.07);s.bf=PT(14,0xffffff,.06);s.vp=PT(26,0xffffff,.14);s.vp2=PT(26,0xffffff,.14);s.wp=PT(20,0x38bdf8,.09);
+// labels (same names as the reference diagram)
+tag(['Steam generator flask','වාෂ්ප උත්පාදක ප්ලාස්කුව'],[GX-.7,2.8,0],0,.7);tag(['Heat (burner)','රත් කිරීම (දහන්නාව)'],[GX,.55,0],0,.6);
+tag(['Steam delivery tube','වාෂ්ප ගෙන යන නළය'],[-4.7,4.15,0],0,.6);
+tag(['Distillation flask (water + plant material)','ආසවන ප්ලාස්කුව (ජලය + ශාක ද්‍රව්‍ය)'],[FX,1.1,0],0,.7);
+tag(['Thermometer','උෂ්ණත්වමානය'],[FX+.05,5.9,0],0,.7);tag(['Condenser','කොන්ඩෙන්සරය'],[(A[0]+B[0])/2,(A[1]+B[1])/2+1.1,0],0,.7);
+tag(['Water in','ජලය ඇතුළු'],[i1[0]+.2,i1[1]-1,0],0,.6);tag(['Water out','ජලය පිට'],[o1[0],o1[1]+1.1,0],0,.6);
+tag(['Distillate (oil + water)','ආසවනය (තෙල් + ජලය)'],[BX,1.9,0],0,.7);tag(['Receiving flask','ග්‍රාහක ප්ලාස්කුව'],[BX,.2,0],0,.6);
+s.tO=tag(['Essential oil (top)','සුවඳ තෙල් (ඉහළ)'],[BX+.85,1,0],0,.6);s.tH=tag(['Water / hydrosol (bottom)','ජලය / හයිඩ්‍රොසෝල් (පහළ)'],[BX+.85,.5,0],0,.6);s.tO.visible=s.tH.visible=false},
+tick(dt,t){const s=this.s,bp=97.5,gb=s.on&&s.T>=99.7;
+// steam generator heats to 100 °C; its steam then heats the plant flask until the mixture co-distils at ~97.5 °C
+if(s.on)s.T=Math.min(100,s.T+s.pw*6*dt);else s.T=Math.max(25,s.T-3*dt);
+const tg=gb?bp:25+(s.T-25)*.3;if(tg>s.T2)s.T2+=Math.min(tg-s.T2,s.pw*5*dt);else s.T2-=Math.min(s.T2-tg,3*dt);
+const boil=gb&&s.d<1&&Math.abs(s.T2-bp)<.3;s.boil=boil;if(boil&&s.w)s.d=Math.min(1,s.d+s.pw*.012*dt);
+s.tv=s.T2;setT(s.th,s.tv);s.fl.visible=s.on;s.fl.scale.set(1,.8+Math.sin(t*20)*.2,1);
+const kg=1-s.d*.45,kf=1+s.d*.1;s.gq.scale.y=kg;s.gq.position.y=1.03+.97*kg;s.fq.scale.y=kf;s.fq.position.y=1.03+.97*kf;
+const rh=Math.max(.001,s.d*1.1),oh=Math.max(.001,Math.min(.45,s.ma*.03*s.d*1.2));s.rv.scale.y=rh;s.oil.position.y=.08+rh;s.oil.scale.y=oh;
+s.tO.visible=s.tH.visible=s.d>.06;s.tO.position.y=.08+rh+oh*.5;s.tH.position.y=.08+rh*.5;
+s.bb.visible=s.on&&s.T>85;for(let i=0;i<30;i++){s.bu[i]=(s.bu[i]+dt*(.5+s.pw*.1))%1;sp3(s.bb,i,GX+Math.sin(i*5.1)*.55,1.1+s.bu[i]*.8*kg,Math.cos(i*3.3)*.5)}upd(s.bb);
+s.vp.visible=gb;for(let i=0;i<26;i++){s.u[i]=(s.u[i]+dt*.3)%1;const p=poly(P1,s.u[i]);sp3(s.vp,i,p[0]+Math.sin(i)*.03,p[1],Math.cos(i*2)*.08)}upd(s.vp);
+s.bf.visible=gb;for(let i=0;i<14;i++){s.fb[i]=(s.fb[i]+dt*.6)%1;sp3(s.bf,i,-1.9+Math.sin(i*4.3)*.3*(.4+s.fb[i]),1.3+s.fb[i]*.5*kf,Math.cos(i*3.3)*.2)}upd(s.bf);
+s.vp2.visible=boil;for(let i=0;i<26;i++){s.v2[i]=(s.v2[i]+dt*.3)%1;const p=poly(P2,s.v2[i]);sp3(s.vp2,i,p[0],p[1]+Math.sin(i)*.04,Math.cos(i*2)*.12)}upd(s.vp2);
+s.wp.visible=s.w;for(let i=0;i<20;i++){s.wu[i]=(s.wu[i]+dt*.4)%1;const p=pl_(B,A,.1+.8*s.wu[i]);sp3(s.wp,i,p[0],p[1]+Math.sin(i*3)*.14,Math.cos(i*5)*.14)}upd(s.wp);
+s.dr.forEach((d,i)=>{d.visible=boil&&s.w;d.position.y=B[1]-((t*1.5+i/3)%1)*(B[1]-rh-oh-.1)})},
+out(){const s=this.s,r=[[['Steam generator','වාෂ්ප උත්පාදකය'],f(s.T)+' °C'],[['Vapour (thermometer)','වාෂ්ප උෂ්ණත්වය'],f(s.tv)+' °C'],[['Distillate','ආසවනය'],f(s.d*100,0)+' mL'],...b.ex(s)];
+return rw(r)+(s.boil&&!s.w?`<p class=bd>${T(['⚠ Vapour escapes! Turn the condenser water ON.','⚠ වාෂ්ප පිටවේ! සිසිලන ජලය ON කරන්න.'])}</p>`:'')+(s.d>=1?`<p class=ok>${T(['✔ Distillation complete','✔ ආසවනය අවසන්'])}</p>`:'')}}}
+const D2=steamRig(D2b);
 const D3=mkDist({n:['Fractional Distillation','භාගික ආසවනය'],
 th:['Vapour rises through a fractionating column where it repeatedly condenses and re-evaporates, enriching the more volatile component at the top. It is used when boiling points differ by less than ~25–70 °C.'+AP('Apparatus: round-bottom flask, fractionating column, thermometer, condenser, receivers, burner.'),'වාෂ්ප භාගික තීරුවක් ඔස්සේ ඉහළට යන විට නැවත නැවත ඝනීභවනය හා වාෂ්පීකරණය වී, වඩා වාෂ්පශීලී සංඝටකය ඉහළ දී සාන්ද්‍රණය වේ. තාපාංක වෙනස 25–70 °C ට අඩු විට යොදයි.'+AP('උපකරණ: වටකුරු පතුල් ප්ලාස්කුව, භාගික තීරුව, උෂ්ණත්වමානය, කොන්ඩෙන්සරය, ග්‍රාහක, දහන්නාව.')],
 st:[['Fill the flask with an ethanol–water mixture; fit the column.','Turn the condenser water ON and heat gently.','Thermometer holds ~78 °C: collect fraction 1 (ethanol).','Temperature rises to 100 °C: change receiver for fraction 2 (water).'],['ප්ලාස්කුවට එතනෝල්-ජල මිශ්‍රණය දමා තීරුව සවි කරන්න.','සිසිලන ජලය ON කර සෙමින් රත් කරන්න.','උෂ්ණත්වය ~78 °C: භාගය 1 (එතනෝල්) එකතු කරන්න.','100 °C දක්වා ඉහළ ගිය විට භාගය 2 (ජලය) සඳහා ග්‍රාහකය මාරු කරන්න.']],
