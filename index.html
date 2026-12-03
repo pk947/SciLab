@@ -1967,7 +1967,7 @@ const gp=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o),sp=(o,p,v)=>{const 
 const ppHtml=()=>{const L=(EDIT?W:C).pp||[],ad=EDIT?'<div class="hc" data-padd><div class="ha">➕</div><div class="hb"><b>Add past paper</b></div></div>':'';return`<section class="hs" id="sec-pp"><div class="hsh hbl"><h3>Past papers</h3></div><div class="hcar">`+(L.length?L.map(p=>`<div class="hc"><div class="ha">📄</div><div class="hb"><b>${esc(p.t)}</b><small>${esc([p.s,p.y].filter(Boolean).join(' · '))}</small><button class="pl" data-pp="${esc(p.id)}">Open</button>${EDIT?`<button class="edel" data-pd="${esc(p.id)}">🗑 Delete</button>`:''}</div></div>`).join(''):`<div class="hc"><div class="ha cm">⏳</div><div class="hb"><b>Coming soon</b><small>Past papers will appear here.</small></div></div>`)+ad+`</div></section>`};
 const mo=new MutationObserver(()=>patch());
 function patch(){const h=$('#hm2');if(!h)return;mo.disconnect();try{
- const S=EDIT?W:C,t=S.tx||{},im=(k,el)=>{const u=(S.img||{})[k];if(el&&u){el.style.position='relative';el.style.overflow='hidden';el.innerHTML=`<img src="${u}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">`}};
+ const S=EDIT?W:C;try{window.SLX&&SLX.home(h,S)}catch(e){}const t=S.tx||{},im=(k,el)=>{const u=(S.img||{})[k];if(el&&u){el.style.position='relative';el.style.overflow='hidden';el.innerHTML=`<img src="${u}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">`}};
  const a=h.querySelector('.hbt h2'),b=h.querySelector('.hbt p');if(a&&t.wt)a.textContent=t.wt;if(b&&t.wp)b.textContent=t.wp;
  im('banner',h.querySelector('.hbi'));h.querySelectorAll('div.hc[data-o]').forEach(c=>im('c'+c.dataset.o,c.querySelector('.ha')));
  ['creator','why'].forEach(k=>{const s=h.querySelector('#sec-'+k),c=S[k];if(!s||!c)return;const hh=s.querySelector('h3');if(hh&&c.title)hh.textContent=c.title;
@@ -1977,7 +1977,7 @@ function patch(){const h=$('#hm2');if(!h)return;mo.disconnect();try{
 if(SEO)h.appendChild(SEO);if(EDIT)decor(h)}finally{mo.observe(h,{childList:true})}}
 function apply(){IM=C.img||{};const nm=C.nm||{};P.forEach((p,i)=>p.n=nm[i]&&String(nm[i]).trim()?par(nm[i]):NAME0[i]);
  QZ.forEach((_,i)=>{const s=(C.qz||{})[i];QZ[i]=s&&s.length?s.map(q=>Q(par(q.q),q.o.map(par),q.a,par(q.e))):ORIG[i]});
- try{quiz()}catch(e){}try{lang_()}catch(e){}patch()}
+ try{quiz()}catch(e){}try{lang_()}catch(e){}patch();try{window.SLX&&SLX.changed()}catch(e){}}
 async function sync(){if(!ok||EDIT)return;try{const v=await(await fetch(API+'?a=ver&t='+Date.now())).json();if(String(v.v)!==VER){const c=await(await fetch(API+'?a=content&t='+Date.now())).json();VER=String(c.v);C=Object.assign({},c.main,{img:c.img||{}});apply();try{localStorage.setItem('sl_cache',JSON.stringify(C))}catch(e){}}READY=true}catch(e){}}
 function load0(){if(!ok)return;try{const l=JSON.parse(localStorage.getItem('sl_cache')||'null');if(l){C=l;apply()}}catch(e){}sync();setInterval(()=>{if(!document.hidden)sync()},POLL)}
 function openPP(id){const p=(C.pp||[]).find(x=>x.id==id);if(p)window.open(p.u,'_blank','noopener')}
@@ -2040,6 +2040,7 @@ const ql=()=>((W.qz=W.qz||{})[qi]||(W.qz[qi]=ORIG[qi].map(conv)));
 const f=(l,p,m,ph)=>`<label class="fl">${l}${m?`<textarea data-p="${p}" rows="4" placeholder="${esc(ph||'')}">${esc(gp(W,p)||'')}</textarea>`:`<input data-p="${p}" value="${esc(gp(W,p)||'')}" placeholder="${esc(ph||'')}">`}</label>`;
 const IMS=()=>[['banner','Home banner image'],['creator','Creator photo'],['why','"Why I created this" image'],...P.map((p,i)=>['c'+i,'Card: '+bi(p.n).split(' | ')[0]])];
 function body(){
+ if(window.SLX&&SLX.tabs[tab])return SLX.tabs[tab](W,esc);
  if(tab=='s')return stuHtml();
  if(tab=='t')return`<p class="fl">Tip: write English | සිංහල to give both languages (quiz and names). Leave a box empty to keep the original.</p><h3>Home banner</h3>${f('Title','tx.wt',0,'Welcome to SciLab')}${f('Text','tx.wp',1,'Virtual A/L practicals in 3D…')}<h3>About the creator</h3>${f('Heading','creator.title')}${f('Name','creator.name')}${f('Role','creator.role')}${f('Text (blank line = new paragraph)','creator.text',1)}<h3>Why I created this</h3>${f('Heading','why.title')}${f('Text','why.text',1)}<h3>Practical names</h3>${P.map((p,i)=>f('Practical '+(i+1),'nm.'+i,0,bi(NAME0[i]))).join('')}`;
  if(tab=='i')return`<p class="fl">Images are shrunk automatically. Cards show an emoji until you add an image.</p>`+IMS().map(([k,l])=>{const m=(W.img||{})[k];return`<div class="rw">${m?`<img src="${m}" alt="">`:'<span style="width:64px;text-align:center">—</span>'}<span style="flex:1">${esc(l)}</span><label class="fl" style="margin:0"><input type="file" accept="image/*" data-up="${k}" style="display:none"><span style="cursor:pointer;border:1px solid var(--fln);border-radius:999px;padding:6px 14px;display:inline-block">${m?'Change':'Add'}</span></label>${m?`<button data-a="rm:${k}">Remove</button>`:''}</div>`}).join('');
@@ -2068,7 +2069,7 @@ function stuHtml(){
 async function loadInfo(){try{const j=await(await fetch(API+'?a=info&t='+Date.now())).json();INFO=j&&j.script?j:{old:true}}catch(e){INFO=null}}
 async function loadStu(){await loadInfo();const r=await api({a:'students',token:TOK});if(r.ok){STU=r.rows;if(tab=='s'&&!SDid&&ov.classList.contains('on'))draw()}else if(r.err=='auth'){sessionStorage.removeItem('sl_tok');shell(loginHtml('Session expired. Log in again.'))}}
 async function openStu(id){SD=null;SDid=id;draw();const r=await api({a:'student',token:TOK,id});if(r.ok){SD=r;if(SDid==id)draw()}else{SDid=null;bad(r);draw()}}
-function draw(){clearInterval(stuT);const T=[['t','📝 Text'],['i','🖼 Images'],['q','❓ Quizzes'],['p','📄 Past papers'],['s','👥 Students']];shell(`<div class="tb2">${T.map(([k,l])=>`<button class="${tab==k?'on':''}" data-a="tab:${k}">${l}</button>`).join('')}</div>${body()}${tab=='t'||tab=='q'?'<div class="sv"><button class="on" data-a="save">🚀 Save & publish</button><span class="fl" style="margin:0">Students see changes within about 20 seconds.</span></div>':''}`,1);if(tab=='s'){stuT=setInterval(()=>{ov.classList.contains('on')&&!SDid&&loadStu()},20000);if(!STU)loadStu()}}
+function draw(){clearInterval(stuT);const T=[['t','📝 Text'],['i','🖼 Images'],['q','❓ Quizzes'],['p','📄 Past papers'],['g','🎓 Guides'],['n','📰 News'],['l','📚 Lessons'],['s','👥 Students']];shell(`<div class="tb2">${T.map(([k,l])=>`<button class="${tab==k?'on':''}" data-a="tab:${k}">${l}</button>`).join('')}</div>${body()}${['t','q','g','n','l'].includes(tab)?'<div class="sv"><button class="on" data-a="save">🚀 Save & publish</button><span class="fl" style="margin:0">Students see changes within about 20 seconds.</span></div>':''}`,1);if(tab=='s'){stuT=setInterval(()=>{ov.classList.contains('on')&&!SDid&&loadStu()},20000);if(!STU)loadStu()}}
 function toast(m){let t=$('#adt');if(!t){t=document.createElement('div');t.id='adt';document.body.appendChild(t)}t.textContent=m;t.className='on';lgx(t);clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',2600)}
 const ms=t=>toast(t);
 const bad=r=>{if(r.err=='auth'){sessionStorage.removeItem('sl_tok');shell(loginHtml('Session expired. Log in again.'))}else alert(r.err=='unknown'||r.err=='bad'?'Your Google Apps Script is out of date. In Apps Script paste the latest Code.gs, run setup, then Deploy → Manage deployments → Edit → New version.':r.err=='net'?'Cannot reach the server. Check your connection and the API link.':'The server said: '+(r.err||'an error'));return false};
@@ -2085,7 +2086,7 @@ ov.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a=='delo'){const q=ql()[+x];if(q.o.length<3)return alert('Keep at least 2 options');q.o.splice(+y,1);if(q.a==+y)q.a=0;else if(q.a>+y)q.a--;draw()}
  else if(a=='resetq'){if(confirm('Discard edits for this practical?')){delete W.qz[qi];draw()}}
  else if(a=='rm'){if(confirm('Remove this image?'))upImg(x,null,1)}
- else if(a=='addpp')addPP();else if(a=='delpp'){if(confirm('Delete this past paper?')){W.pp=W.pp.filter(p=>p.id!=x);if(await commit())draw()}}});
+ else if(a=='addpp')addPP();else if(window.SLX&&SLX.isAct(a)){if(SLX.act(a,x,y,W)==1)draw()}else if(a=='delpp'){if(confirm('Delete this past paper?')){W.pp=W.pp.filter(p=>p.id!=x);if(await commit())draw()}}});
 /* ---------- edit directly on the student page ---------- */
 function seed(h){['creator','why'].forEach(k=>{const e=h.querySelector('#sec-'+k);if(!e)return;const c=W[k]=W[k]||{},q=x=>{const n=e.querySelector(x);return n?n.textContent.trim():''};
  c.title=c.title||q('h3');c.name=c.name||q('h4');c.role=c.role||q('.role');c.text=c.text||[...e.querySelectorAll('.stx p')].map(x=>x.innerText.trim()).filter(Boolean).join('\n\n')})}
@@ -2164,9 +2165,259 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-sl]');if(
 {const q=new URLSearchParams(location.search).get('practical');if(q)(function w(){if(document.getElementById('ld')||!document.querySelector('#hm2 div.hc[data-o]'))return setTimeout(w,300);openSlug(q)})()}
 ov.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='lp2')login()});
 ov.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id=='stq'){SQ=t.value;const l=$('#stl');if(l)l.innerHTML=stList();return}if(d.p)sp(W,d.p,t.value);else if(d.qf){const[j,k,n]=d.qf.split(':'),q=ql()[+j];k=='o'?q.o[+n]=t.value:q[k]=t.value}});
-ov.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id=='qs'){qi=+t.value;draw()}else if(d.qa!=null)ql()[+d.qa].a=+t.value;else if(d.up)upImg(d.up,t.files[0])});
+ov.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id=='qs'){qi=+t.value;draw()}else if(d.qa!=null)ql()[+d.qa].a=+t.value;else if(d.up)upImg(d.up,t.files[0]);else if(d.cb!=null)sp(W,d.cb,t.checked?1:0);else if(d.sv!=null&&window.SLX)SLX.assign(d.sv,t.value,W)});
 const al=$('#admLink');if(al)al.onclick=e=>{e.preventDefault();open()};if(location.hash=='#admin')open();
+window.SLX_B={C:()=>C,W:()=>W,EDIT:()=>EDIT,READY:()=>READY,ok,n0:NAME0,lgx,patch,toast,mark};
 mo.observe($('#hm2')||document.body,{childList:true});try{patch()}catch(e){}load0();if(TOK&&ok)(function w(){if($('#ld')||!READY)return setTimeout(w,400);enterEdit()})();setTimeout(ask,300);hello();setInterval(()=>{if(!document.hidden)hello()},90000);
+})();
+</script>
+<script id="slx">
+(()=>{
+/* ===== SciLab add-on: guide pop-ups, "What's new" pop-up, lesson grouping, admin tabs ===== */
+if(typeof P=='undefined'||!window.SLX_B)return;
+const Bx=window.SLX_B,$=s=>document.querySelector(s),BODY=document.body;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const bil=s=>{s=String(s||'');const i=s.indexOf(' | ');return i<0?[s.trim(),s.trim()]:[s.slice(0,i).trim(),s.slice(i+3).trim()]};
+const tb=s=>{const a=bil(s);return lang=='en'?a[0]:(a[1]||a[0])};
+const get=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const SL=i=>slug(((Bx.n0&&Bx.n0[i])||P[i].n)[0]);
+const student=()=>!sessionStorage.getItem('sl_tok')&&location.hash!='#admin';
+const SRC=()=>Bx.EDIT()?Bx.W():Bx.C();
+
+/* ---------- lessons ---------- */
+const DEF_CATS={phys:['Heat','Hydrodynamics','Force'],chem:['Natural product','Chemical production']};
+const DEF_M={};
+const mm=(s,c,l)=>l.forEach(n=>DEF_M[slug(n)]=s+'|'+c);
+mm('phys','Heat',['Specific Latent Heat of Vaporisation of Water','Specific Heat Capacity of Lead Shot (Method of Mixtures)','Specific Latent Heat of Fusion of Ice']);
+mm('phys','Hydrodynamics',['Venturi Tube – Bernoulli’s Principle','Archimedes’ Principle','Airplane Wing – Bernoulli’s Principle']);
+mm('phys','Force',['Law of Parallelogram of Forces','Principle of Moments']);
+mm('chem','Natural product',['Simple Distillation','Steam Distillation','Fractional Distillation','Low-pressure (Vacuum) Distillation','Recrystallization','Thin-Layer Chromatography (TLC)','Column Chromatography','Sublimation Purification','Caffeine Extraction from Waste Tea','Eugenol Diffusion from Cloves','Soxhlet Extraction – Adathodai Alkaloids']);
+mm('chem','Chemical production',['Soap Making (Saponification)','Biodiesel from Vegetable Oil']);
+const DEF_ORDER=Object.keys(DEF_M);
+const LSX=S=>{const l=(S||{}).ls||{},c=l.cats||{};return{cats:{phys:Array.isArray(c.phys)?c.phys:DEF_CATS.phys,chem:Array.isArray(c.chem)?c.chem:DEF_CATS.chem},m:Object.assign({},DEF_M,l.m||{})}};
+const place=(i,S)=>{const L=LSX(S),v=L.m[SL(i)];if(v){const k=v.indexOf('|'),s=v.slice(0,k),c=v.slice(k+1);if(L.cats[s])return{s,c:L.cats[s].includes(c)?c:''}}return{s:(i<6||i>=BW_IDX)?'phys':'chem',c:''}};
+const ord=i=>{const k=DEF_ORDER.indexOf(SL(i));return k<0?1000+i:k};
+const groups=(S,s)=>{const L=LSX(S),idx=[...P.keys()].filter(i=>place(i,S).s==s),out=L.cats[s].map(c=>({c,l:idx.filter(i=>place(i,S).c==c).sort((a,b)=>ord(a)-ord(b))})),o=idx.filter(i=>!place(i,S).c).sort((a,b)=>ord(a)-ord(b));if(o.length)out.push({c:'',l:o});return out.filter(g=>g.l.length)};
+const sT=s=>T(s=='phys'?['Physics','භෞතික විද්‍යාව']:['Chemistry','රසායන විද්‍යාව']);
+const lt=c=>c?tb(c):T(['Other','වෙනත්']);
+
+/* ---------- guide / news settings ---------- */
+const DEF_SLIDES=[
+{t:'Welcome to SciLab 👋 | SciLab වෙත සාදරයෙන් පිළිගනිමු 👋',x:'Do A/L Physics and Chemistry practicals in 3D, right in your browser. No lab and no chemicals needed. | A/L භෞතික හා රසායන විද්‍යා ප්‍රායෝගික පරීක්ෂණ ත්‍රිමාණයෙන් බ්‍රවුසරයේම කරන්න. විද්‍යාගාරයක් හෝ රසායන ද්‍රව්‍ය අවශ්‍ය නැත.'},
+{t:'Pick a practical 🔬 | ප්‍රායෝගික පරීක්ෂණයක් තෝරන්න 🔬',x:'Practicals are grouped by lesson (Heat, Force, Natural product and more). Tap a card on the home page or use the ☰ menu on the left. | ප්‍රායෝගික පරීක්ෂණ පාඩම් අනුව කාණ්ඩ කර ඇත. මුල් පිටුවේ කාඩ්පතක් ඔබන්න, නැතහොත් වම් පස ☰ මෙනුව භාවිතා කරන්න.'},
+{t:'Do it step by step 👣 | පියවරෙන් පියවර කරන්න 👣',x:'Follow the Steps card. Press the highlighted button, move the sliders and watch the experiment in 3D. Drag to rotate, scroll or pinch to zoom. | පියවර කාඩ්පත අනුගමනය කරන්න. ඉස්මතු කළ බොත්තම ඔබන්න, slider චලනය කර 3D දසුනෙන් බලන්න. කරකවන්න ඇදගෙන යන්න, විශාල කිරීමට scroll හෝ pinch කරන්න.'},
+{t:'Learn and test yourself 🎯 | ඉගෙන ගෙන පරීක්ෂා කරගන්න 🎯',x:'Open Theory for the key ideas and formulas, then take the Quiz. You can switch between English and Sinhala any time. | ප්‍රධාන සංකල්ප හා සූත්‍ර සඳහා න්‍යාය විවෘත කර, පසුව ප්‍රශ්නාවලිය කරන්න. ඕනෑම වෙලාවක ඉංග්‍රීසි සහ සිංහල අතර මාරු විය හැක.'},
+{t:'Build your own lab 🧪 | ඔබේම විද්‍යාගාරය සාදන්න 🧪',x:'Use Create Lab to drag real equipment onto the bench, connect it and run your own set-ups. | Create Lab භාවිතයෙන් උපකරණ ඇද දමා සම්බන්ධ කර ඔබේම පරීක්ෂණ ධාවනය කරන්න.'}];
+const cfg=S=>{const g=(S||{}).gd||{};return{on:g.on!==0,site:g.site!==0,prac:g.prac!==0,once:g.once!==0,skip:g.skip!==0,slides:Array.isArray(g.slides)?g.slides:DEF_SLIDES,pr:g.pr||{}}};
+const NWX=S=>{const n=(S||{}).nw||{};return{on:n.on!==0,always:!!n.always,items:Array.isArray(n.items)?n.items:[]}};
+const vis=S=>{const n=NWX(S);return n.on?n.items.filter(x=>x&&x.on!==0&&(x.t||x.x)).sort((a,b)=>String(b.d||'').localeCompare(String(a.d||''))):[]};
+const idxOf=s=>[...P.keys()].find(i=>SL(i)==s);
+
+/* ---------- liquid glass pop-up shell ---------- */
+const st=document.createElement('style');st.textContent=`
+.slx-ov{position:fixed;inset:0;z-index:320;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,12,32,.62);animation:slxF .25s ease}
+@keyframes slxF{from{opacity:0}to{opacity:1}}@keyframes slxU{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.slx-g{position:relative;width:min(420px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;border-radius:40px;padding:28px 26px 22px;color:#fff;font:15px/1.55 'Space Grotesk','Noto Sans Sinhala',system-ui,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.35);
+background:rgba(255,255,255,.07);backdrop-filter:blur(8px) saturate(1.8) brightness(1.15) contrast(1.05);-webkit-backdrop-filter:blur(8px) saturate(1.8) brightness(1.15) contrast(1.05);
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),inset 1.5px 1.5px 0 rgba(255,255,255,.5),inset 0 0 12px rgba(255,255,255,.2),0 8px 32px rgba(0,0,0,.2);animation:slxU .3s ease;scrollbar-width:none}
+.slx-g::-webkit-scrollbar{display:none}
+.slx-g h3{margin:0 0 6px;font-size:22px;font-weight:700;color:#fff!important;line-height:1.25;padding-right:30px}
+.slx-g h4{margin:14px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;color:#fff!important}
+.slx-g p,.slx-g li,.slx-g b,.slx-g small,.slx-k{color:#fff!important}.slx-g p,.slx-g li{margin:0 0 8px;font-size:14.5px}.slx-g ol,.slx-g ul{margin:0;padding-left:20px}.slx-g small{opacity:.8}
+.slx-k{font-size:12px;font-weight:600;opacity:.85;letter-spacing:.04em;margin-bottom:6px}
+.slx-ic{width:60px;height:60px;border-radius:22px;display:grid;place-items:center;font-size:30px;margin-bottom:10px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 1.5px 1.5px 0 rgba(255,255,255,.5)}
+.slx-chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 11px;border-radius:99px;font-size:12.5px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.slx-b{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}.slx-b .sp{flex:1}
+.slx-g button{font:inherit!important;font-weight:600!important;font-size:14px!important;color:#fff!important;cursor:pointer;border:0!important;border-radius:18px!important;padding:10px 18px!important;min-height:42px!important;text-shadow:none!important;background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 1px 1px 0 rgba(255,255,255,.45)!important;transition:background .15s,transform .12s}
+.slx-g button:hover{background:rgba(255,255,255,.3)!important;transform:translateY(-1px)}.slx-g button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.slx-g button.slx-p{background:linear-gradient(135deg,rgba(99,102,241,.95),rgba(168,85,247,.95))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 1.5px 1.5px 0 rgba(255,255,255,.5),0 6px 18px rgba(99,102,241,.4)!important}
+.slx-g button.slx-x{position:absolute;top:16px;right:16px;width:38px!important;height:38px;min-height:0!important;padding:0!important;border-radius:50%!important;display:grid;place-items:center;z-index:2}
+.slx-dots{display:flex;gap:6px;margin:16px 0 0}.slx-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);transition:width .2s}.slx-dots i.on{background:#fff;width:22px}
+.slx-nw{padding:12px 14px;margin:8px 0;border-radius:24px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.slx-nw b{display:block;margin:2px 0 2px}.slx-nw p{margin:0 0 6px}
+.slx-bd{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 9px;border-radius:99px;background:#ff5d73;color:#fff!important;text-shadow:none}
+.slx-g button.slx-try{min-height:34px!important;padding:6px 14px!important;font-size:13px!important}
+.slx-nb{position:absolute;top:8px;left:8px;z-index:4;font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;background:#ff5d73;color:#fff;box-shadow:0 2px 8px rgba(255,93,115,.5);pointer-events:none}
+#hm2 .hc{position:relative}
+#sb .sh3{margin:8px 6px 2px 14px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.65}
+#adm input[type=checkbox]{width:22px;height:22px;padding:0;margin:0;accent-color:var(--c-ac);box-shadow:none!important;flex:none}
+#adm details.cd2>summary{cursor:pointer;font-weight:600;list-style-position:inside}#adm .slx-row{display:flex;gap:10px;align-items:center;margin:8px 0;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.slx-ov,.slx-g{animation:none}.slx-g button{transition:none}}`;
+document.head.appendChild(st);
+
+function glass(inner,closable,onClose){
+ const ov=document.createElement('div');ov.className='slx-ov';
+ ov.innerHTML='<div class="slx-g" role="dialog" aria-modal="true">'+(closable?'<button class="slx-x" data-x="close" aria-label="Close" title="Close">✕</button>':'')+'<div class="slx-in"></div></div>';
+ document.body.appendChild(ov);const g=ov.firstElementChild,inn=g.querySelector('.slx-in');inn.innerHTML=inner;
+ const kd=e=>{if(e.key=='Escape'&&closable){e.preventDefault();api.close()}};document.addEventListener('keydown',kd);
+ const api={ov,g,inn,set(h){inn.innerHTML=h;const p=g.querySelector('.slx-p');p&&p.focus()},close(){if(api.dead)return;api.dead=1;document.removeEventListener('keydown',kd);ov.remove();onClose&&onClose()}};
+ ov.addEventListener('click',e=>{if(e.target===ov&&closable)api.close()});
+ try{Bx.lgx(g)}catch(e){}
+ const p=g.querySelector('.slx-p');p&&p.focus();return api}
+
+/* ---------- queue: one pop-up at a time ---------- */
+const Q=[];let busy=0;
+function enqueue(f){Q.push(f);pump()}
+function pump(){if(busy||!Q.length)return;busy=1;const f=Q.shift();let d=0;const done=()=>{if(d)return;d=1;busy=0;setTimeout(pump,300)};try{f(done)}catch(e){done()}}
+
+/* ---------- welcome tour ---------- */
+function tour(S,force,done){
+ const c=cfg(S),sl=c.slides.filter(s=>s&&(s.t||s.x));if(!sl.length){done&&done();return}
+ const can=c.skip||force;let k=0,fin=0;
+ const w=glass('',can,()=>{if(!force)wr('sl_gt',1);done&&done()});
+ const draw=()=>{const s=sl[k],last=k==sl.length-1;
+  w.set(`<div class="slx-k">${k+1} / ${sl.length}</div><h3>${esc(tb(s.t))}</h3><p>${nl(tb(s.x))}</p><div class="slx-dots">${sl.map((_,j)=>`<i class="${j==k?'on':''}"></i>`).join('')}</div>
+  <div class="slx-b">${can&&!last?`<button data-x="skip">${T(['Skip','මඟ හරින්න'])}</button>`:''}<span class="sp"></span>${k?`<button data-x="back">${T(['Back','ආපසු'])}</button>`:''}<button class="slx-p" data-x="next">${last?T(['Get started','ආරම්භ කරන්න']):T(['Next','ඊළඟ'])}</button></div>`)};
+ w.ov.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+  if(x=='next'){if(k<sl.length-1){k++;draw()}else w.close()}else if(x=='back'){k=Math.max(0,k-1);draw()}else if(x=='skip'||x=='close')w.close()});
+ draw()}
+
+/* ---------- practical introduction ---------- */
+function autoAim(p){let h='';try{h=String(T(p.th)||'')}catch(e){}
+ h=h.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();if(!h)return'';
+ const m=/^(.{40,280}?[.।])(\s|$)/.exec(h);return m?m[1]:(h.length>240?h.slice(0,237)+'…':h)}
+function intro(i,S,force,done){
+ const p=P[i];if(!p){done&&done();return}
+ const c=cfg(S),pr=c.pr[SL(i)]||{},can=c.skip||force;
+ let aim=pr.x&&String(pr.x).trim()?nl(tb(pr.x)):esc(autoAim(p));
+ let steps=[];try{steps=Array.isArray(p.st)&&Array.isArray(p.st[0])?T(p.st):[]}catch(e){}
+ const ctl=(Array.isArray(p.ctl)?p.ctl:[]).map(q=>q&&Array.isArray(q.l)?T(q.l):'').filter(Boolean).slice(0,5);
+ const html=`<div class="slx-ic">${esc(IC[i]||'🧪')}</div><div class="slx-k">${T(['Practical introduction','ප්‍රායෝගික හැඳින්වීම'])}</div><h3>${esc(T(p.n))}</h3>
+ ${aim?`<p>${aim}</p>`:''}
+ ${steps.length?`<h4>${T(['What you will do','ඔබ කරන දේ'])} · ${steps.length} ${T(['steps','පියවර'])}</h4><ol>${steps.slice(0,3).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${steps.length>3?`<small>… ${T(['and','සහ'])} ${steps.length-3} ${T(['more','තවත්'])}</small>`:''}`:''}
+ ${ctl.length?`<h4>${T(['You can change','ඔබට වෙනස් කළ හැක'])}</h4>${ctl.map(x=>`<span class="slx-chip">${esc(x)}</span>`).join('')}`:''}
+ <h4>${T(['How to work','භාවිතා කරන ආකාරය'])}</h4><ul><li>${T(['Press the highlighted button to go to the next step.','ඊළඟ පියවරට යාමට ඉස්මතු කළ බොත්තම ඔබන්න.'])}</li><li>${T(['Drag to rotate the 3D view, scroll or pinch to zoom.','3D දසුන කරකවන්න ඇදගෙන යන්න; විශාල කිරීමට scroll හෝ pinch කරන්න.'])}</li><li>${T(['Open Theory and take the Quiz when you finish.','අවසන් වූ පසු න්‍යාය විවෘත කර ප්‍රශ්නාවලිය කරන්න.'])}</li></ul>
+ <div class="slx-b">${can?`<button data-x="all">${T(['Skip all introductions','සියලු හැඳින්වීම් මඟ හරින්න'])}</button>`:''}<span class="sp"></span><button class="slx-p" data-x="go">${T(['Start practical','ආරම්භ කරන්න'])} ▶</button></div>`;
+ const w=glass(html,can,()=>{if(!force){const g=rd('sl_gp',{});g.seen=g.seen||{};g.seen[SL(i)]=1;wr('sl_gp',g)}done&&done()});
+ w.ov.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+  if(x=='all'){if(!force){const g=rd('sl_gp',{});g.off=1;wr('sl_gp',g)}w.close()}else if(x=='go'||x=='close')w.close()})}
+let last=-1;
+function onOpen(i){
+ if(!student()||BODY.classList.contains('home')||last===i)return;last=i;
+ const S=Bx.C(),c=cfg(S);if(!c.on||!c.prac)return;
+ const g=rd('sl_gp',{});if(g.off&&c.skip)return;
+ const pr=c.pr[SL(i)]||{};if(pr.on===0)return;if(c.once&&g.seen&&g.seen[SL(i)])return;
+ setTimeout(()=>{if(!BODY.classList.contains('home'))enqueue(d=>intro(i,S,0,d))},450)}
+new MutationObserver(()=>{if(BODY.classList.contains('home')){last=-1;checkNews()}}).observe(BODY,{attributes:true,attributeFilter:['class']});
+
+/* ---------- what's new pop-up ---------- */
+function news(list,S,force,done){
+ if(!list.length){done&&done();return}
+ const nw=NWX(S);
+ const w=glass(`<div class="slx-ic">🔔</div><h3>${T(['What’s new','අලුත් දේ'])}</h3>${list.map(x=>{const ix=x.p?idxOf(x.p):undefined;return`<div class="slx-nw">${x.nb!==0?`<span class="slx-bd">${T(['NEW','අලුත්'])}</span> `:''}<b>${esc(tb(x.t))}</b>${x.x?`<p>${nl(tb(x.x))}</p>`:''}${x.d?`<small>${esc(x.d)}</small> `:''}${ix!=null?`<button class="slx-try" data-try="${ix}">${T(['Try it','උත්සාහ කරන්න'])} ›</button>`:''}</div>`}).join('')}
+ <div class="slx-b"><span class="sp"></span><button class="slx-p" data-x="close">${T(['Got it','හරි'])}</button></div>`,true,()=>{
+  if(!force){const s=rd('sl_nw',{});list.forEach(x=>s[x.id+':'+(x.v||1)]=1);wr('sl_nw',s);if(nw.always)try{sessionStorage.setItem('sl_nws','1')}catch(e){}}
+  done&&done()});
+ w.ov.addEventListener('click',e=>{const t=e.target.closest('[data-try]');if(t){const i=t.dataset.try;w.close();if(force)return;const b=document.querySelector('#hm2 div.hc[data-o="'+i+'"] .pl');b&&b.click();return}
+  if(e.target.closest('[data-x="close"]'))w.close()})}
+let booted=0,nwQ=0;
+function checkNews(){
+ if(!booted||nwQ||!student()||!BODY.classList.contains('home'))return;
+ const S=Bx.C(),items=vis(S);if(!items.length)return;const nw=NWX(S),seen=rd('sl_nw',{});let list;
+ if(nw.always){if(sessionStorage.getItem('sl_nws'))return;list=items}else list=items.filter(x=>!seen[x.id+':'+(x.v||1)]);
+ if(!list.length)return;nwQ=1;enqueue(d=>news(list,S,0,()=>{nwQ=0;d()}))}
+function boot(){let n=0;(function w(){
+ const adm=document.getElementById('adm');
+ if($('#ld')||$('#sl_ask')||(adm&&adm.classList.contains('on')))return setTimeout(w,400);
+ if(Bx.ok&&!Bx.READY()&&n++<12)return setTimeout(w,400);
+ booted=1;if(!student())return;
+ const S=Bx.C(),c=cfg(S);
+ if(c.on&&c.site&&!rd('sl_gt',0))enqueue(d=>tour(S,0,d));
+ checkNews()})()}
+
+/* ---------- home page: group practicals by lesson ---------- */
+const HT={};
+function home(h,S){
+ const secs=[...h.querySelectorAll('section.hs')],isO=(s,t)=>{const x=s.querySelector('.hsh h3');return x&&x.textContent.trim()==t};
+ const po=secs.find(s=>isO(s,'Physics practicals')),co=secs.find(s=>isO(s,'Chemistry practicals')),old=secs.filter(s=>s.dataset.lz),mine=[po,co,...old].filter(Boolean);
+ if(!mine.length)return;
+ const cards={};mine.forEach(s=>s.querySelectorAll('div.hc[data-o]').forEach(c=>cards[c.dataset.o]=c));
+ if(po)HT.phys=po.querySelector('.hsh').cloneNode(true);if(co)HT.chem=co.querySelector('.hsh').cloneNode(true);
+ const first=secs.find(s=>mine.includes(s)),frag=document.createDocumentFragment();
+ ['phys','chem'].forEach(sc=>groups(S,sc).forEach(g=>{
+  const t=HT[sc]||HT.phys||HT.chem;if(!t)return;
+  const sec=document.createElement('section');sec.className='hs';sec.dataset.lz=sc;
+  const hd=t.cloneNode(true);hd.querySelector('h3').textContent=sT(sc)+' · '+lt(g.c);sec.appendChild(hd);
+  const car=document.createElement('div');car.className='hcar';g.l.forEach(i=>{if(cards[i])car.appendChild(cards[i])});sec.appendChild(car);frag.appendChild(sec)}));
+ first.before(frag);mine.forEach(s=>s.remove());
+ const nu=new Set(vis(S).filter(x=>x.nb!==0&&x.p).map(x=>idxOf(x.p)));
+ h.querySelectorAll('div.hc[data-o]').forEach(c=>{const b=c.querySelector('.slx-nb'),on=nu.has(+c.dataset.o);if(on&&!b)c.insertAdjacentHTML('afterbegin',`<span class="slx-nb">${T(['NEW','අලුත්'])}</span>`);else if(!on&&b)b.remove()})}
+
+/* ---------- sidebar: lesson sub-headings + help buttons ---------- */
+function sidebar(){
+ const sb=$('#sb');if(!sb)return;const S=SRC();
+ if(!sb.querySelector('[data-lz]')){
+  const all=[...sb.querySelectorAll('.it[data-i]')];
+  if(all.length){
+   const heads=[...sb.children].filter(e=>e.classList.contains('sh2')&&e.nextElementSibling&&e.nextElementSibling.matches('.it[data-i]')),anchor=all[all.length-1].nextSibling,btn={},frag=document.createDocumentFragment();
+   all.forEach(b=>btn[b.dataset.i]=b);
+   ['phys','chem'].forEach((sc,k)=>{const h=heads[k]||document.createElement('div');h.className='sh2';h.dataset.lz=sc;if(!heads[k])h.textContent=(sc=='phys'?'⚛️ ':'🧪 ')+sT(sc);frag.appendChild(h);
+    groups(S,sc).forEach(g=>{const d=document.createElement('div');d.className='sh3';d.textContent=lt(g.c);frag.appendChild(d);g.l.forEach(i=>{if(btn[i])frag.appendChild(btn[i])})})});
+   sb.insertBefore(frag,anchor)}}
+ if(!sb.querySelector('[data-slx]')){const c=cfg(S),n=vis(S).length;let h='';
+  if(c.on)h+=`<button class="it" data-slx="tour"><span>❓</span><span>${T(['How to use SciLab','SciLab භාවිතා කරන ආකාරය'])}</span></button>`;
+  if(n)h+=`<button class="it" data-slx="news"><span>🔔</span><span>${T(['What’s new','අලුත් දේ'])} (${n})</span></button>`;
+  if(h)sb.insertAdjacentHTML('beforeend',`<div class="sh2">${T(['Help','උදව්'])}</div>`+h)}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-slx]');if(!b)return;
+ try{if(typeof sbc=='function')sbc()}catch(x){}
+ const S=Bx.C();if(b.dataset.slx=='tour')enqueue(d=>tour(S,1,d));else enqueue(d=>news(vis(S),S,1,d))});
+
+/* ---------- admin panel tabs ---------- */
+function ensure(W){
+ W.gd=W.gd||{};if(!Array.isArray(W.gd.slides))W.gd.slides=clone(DEF_SLIDES);W.gd.pr=W.gd.pr||{};
+ W.nw=W.nw||{};if(!Array.isArray(W.nw.items))W.nw.items=[];
+ W.ls=W.ls||{};W.ls.cats=W.ls.cats||{};['phys','chem'].forEach(s=>{if(!Array.isArray(W.ls.cats[s]))W.ls.cats[s]=DEF_CATS[s].slice()});W.ls.m=W.ls.m||{}}
+const chk=(W,path,label,def)=>{const v=get(W,path),on=v===undefined?def:!!v;return`<label class="slx-row"><input type="checkbox" data-cb="${path}" ${on?'checked':''}><span>${label}</span></label>`};
+const fld=(W,label,path,multi,ph)=>`<label class="fl">${label}${multi?`<textarea data-p="${path}" rows="3" placeholder="${esc(ph||'')}">${esc(get(W,path)||'')}</textarea>`:`<input data-p="${path}" value="${esc(get(W,path)||'')}" placeholder="${esc(ph||'')}">`}</label>`;
+const pname=i=>(Bx.n0&&Bx.n0[i]?Bx.n0[i][0]:String(P[i].n[0]));
+const tabs={
+ g(W){ensure(W);const G=W.gd;
+  return`<p class="fl">Pop-ups that teach students how to use SciLab. Tip: write <b>English | සිංහල</b> to give both languages. Click <b>Save &amp; publish</b> when you finish.</p>
+  <div class="cd2">${chk(W,'gd.on','Turn on guide pop-ups',1)}${chk(W,'gd.site','Welcome tour for first-time visitors',1)}${chk(W,'gd.prac','Introduction pop-up for each practical',1)}${chk(W,'gd.once','Show each practical introduction only the first time a student opens it',1)}${chk(W,'gd.skip','Students may skip (✕ button and “Skip all introductions”)',1)}
+  <p><button data-a="gtour">▶ Preview welcome tour</button></p></div>
+  <h3>Welcome tour slides</h3>${G.slides.map((s,k)=>`<div class="cd2"><b>Slide ${k+1}</b> <button data-a="gsdel:${k}" style="float:right">Delete</button>${fld(W,'Title','gd.slides.'+k+'.t',0,'Welcome | සාදරයෙන් පිළිගනිමු')}${fld(W,'Text','gd.slides.'+k+'.x',1)}</div>`).join('')}<p><button data-a="gsadd">➕ Add slide</button></p>
+  <h3>Practical introductions</h3><p class="fl">Leave the text empty and the pop-up writes a short introduction from the practical’s own theory and steps. Type your own text to replace it.</p>
+  ${[...P.keys()].map(i=>{const s=SL(i),pl=place(i,W),on=(G.pr[s]||{}).on!==0;return`<details class="cd2"><summary>${esc(IC[i]||'🧪')} ${esc(pname(i))} <span class="fl" style="margin:0">· ${esc(sT(pl.s))} · ${esc(lt(pl.c))}${on?'':' · hidden'}</span></summary>${chk(W,'gd.pr.'+s+'.on','Show an introduction for this practical',1)}${fld(W,'Custom introduction text','gd.pr.'+s+'.x',1,autoAim(P[i])||'Auto text')}<p><button data-a="gpv:${i}">▶ Preview</button></p></details>`}).join('')}`},
+ n(W){ensure(W);const N=W.nw;
+  return`<p class="fl">Tell students about newly added practicals or updates. A student sees each item once, unless you turn on “every visit”.</p>
+  <div class="cd2">${chk(W,'nw.on','Show the “What’s new” pop-up to students',1)}${chk(W,'nw.always','Show it on every visit (not only once per item)',0)}<p><button data-a="nwall">▶ Preview pop-up</button></p></div>
+  <h3>Announce a new practical</h3><div class="cd2"><label class="fl">Practical<select id="nwsel">${[...P.keys()].map(i=>`<option value="${SL(i)}">${esc(pname(i))}</option>`).join('')}</select></label><p><button data-a="nwnew">➕ Create announcement</button> <button data-a="nwadd">➕ Blank item</button></p></div>
+  <h3>Items (${N.items.length})</h3>${N.items.length?N.items.map((x,k)=>`<div class="cd2"><b>Item ${k+1}</b> <button data-a="nwdel:${k}" style="float:right">Delete</button>${chk(W,'nw.items.'+k+'.on','Show this item to students',1)}${chk(W,'nw.items.'+k+'.nb','Show a NEW badge (also on the practical card)',1)}${fld(W,'Title','nw.items.'+k+'.t',0,'New practical: … | නව ප්‍රායෝගිකය: …')}${fld(W,'Text','nw.items.'+k+'.x',1)}<label class="fl">Linked practical (adds a “Try it” button)<select data-p="nw.items.${k}.p"><option value="">— none —</option>${[...P.keys()].map(i=>`<option value="${SL(i)}" ${x.p==SL(i)?'selected':''}>${esc(pname(i))}</option>`).join('')}</select></label>${fld(W,'Date','nw.items.'+k+'.d',0,'2026-12-03')}<p><button data-a="nwpv:${k}">▶ Preview</button> <button data-a="nwv:${k}">🔁 Show again to everyone</button></p></div>`).join(''):'<p class="fl">No items yet.</p>'}`},
+ l(W){ensure(W);const L=W.ls;
+  const opts=i=>{const cur=place(i,W);return['phys','chem'].map(s=>`<optgroup label="${esc(sT(s))}">${L.cats[s].map(c=>`<option value="${esc(s+'|'+c)}" ${cur.s==s&&cur.c==c?'selected':''}>${esc(sT(s))} › ${esc(lt(c))}</option>`).join('')}<option value="${s}|" ${cur.s==s&&!cur.c?'selected':''}>${esc(sT(s))} › ${T(['Other','වෙනත්'])}</option></optgroup>`).join('')};
+  return`<p class="fl">Put every practical into a lesson. When you add a new practical to the code it appears under “Other” until you choose its lesson here. Lesson names can be <b>English | සිංහල</b>.</p>
+  ${['phys','chem'].map(s=>`<h3>${s=='phys'?'⚛️':'🧪'} ${sT(s)} lessons</h3><div class="cd2">${L.cats[s].map((c,k)=>`<div class="rw"><span style="flex:1">${esc(c)}</span><button data-a="lsup:${s}:${k}" title="Move up">↑</button><button data-a="lsdn:${s}:${k}" title="Move down">↓</button><button data-a="lsren:${s}:${k}">Rename</button><button data-a="lsdel:${s}:${k}">Delete</button></div>`).join('')}<div class="rw"><input id="lsn_${s}" placeholder="New lesson name"><button data-a="lsadd:${s}">➕ Add</button></div></div>`).join('')}
+  <h3>Practicals</h3>${[...P.keys()].map(i=>{const un=!place(i,W).c;return`<div class="rw"><span style="width:30px;text-align:center">${esc(IC[i]||'🧪')}</span><span style="flex:1;min-width:0">${esc(pname(i))}${un?' <span class="er">⚠ not assigned</span>':''}</span><select data-sv="${SL(i)}" style="max-width:50%">${opts(i)}</select></div>`}).join('')}`}
+};
+const ACTS=['gtour','gsadd','gsdel','gpv','nwall','nwnew','nwadd','nwdel','nwpv','nwv','lsadd','lsren','lsdel','lsup','lsdn'];
+function act(a,x,y,W){ensure(W);const L=W.ls,k=+x;
+ if(a=='gtour'){enqueue(d=>tour(W,1,d));return 2}
+ if(a=='gpv'){enqueue(d=>intro(+x,W,1,d));return 2}
+ if(a=='gsadd'){W.gd.slides.push({t:'',x:''});return 1}
+ if(a=='gsdel'){W.gd.slides.splice(k,1);return 1}
+ if(a=='nwall'){enqueue(d=>news(W.nw.items.filter(z=>z&&z.on!==0&&(z.t||z.x)),W,1,d));return 2}
+ if(a=='nwpv'){const z=W.nw.items[k];if(z)enqueue(d=>news([z],W,1,d));return 2}
+ if(a=='nwnew'){const s=($('#nwsel')||{}).value,i=idxOf(s);if(i==null)return 2;const n=pname(i);W.nw.items.unshift({id:'n'+Date.now().toString(36),t:'New practical: '+n,x:'A new practical has been added. Open it and try the experiment.',p:s,d:new Date().toISOString().slice(0,10),on:1,nb:1,v:1});return 1}
+ if(a=='nwadd'){W.nw.items.unshift({id:'n'+Date.now().toString(36),t:'',x:'',p:'',d:new Date().toISOString().slice(0,10),on:1,nb:1,v:1});return 1}
+ if(a=='nwdel'){if(confirm('Delete this item?'))W.nw.items.splice(k,1);return 1}
+ if(a=='nwv'){const z=W.nw.items[k];if(z){z.v=(z.v||1)+1;Bx.toast('Students who closed it will see it again after you publish')}return 1}
+ if(a=='lsadd'){const v=(($('#lsn_'+x)||{}).value||'').trim();if(v&&!L.cats[x].includes(v))L.cats[x].push(v);return 1}
+ if(a=='lsup'||a=='lsdn'){const arr=L.cats[x],j=+y,t=a=='lsup'?j-1:j+1;if(t>=0&&t<arr.length){[arr[j],arr[t]]=[arr[t],arr[j]]}return 1}
+ if(a=='lsren'){const old=L.cats[x][+y],v=prompt('Rename lesson (tip: English | සිංහල)',old);if(v&&v.trim()&&v.trim()!=old){const nv=v.trim();[...P.keys()].forEach(i=>{const p=place(i,W);if(p.s==x&&p.c==old)L.m[SL(i)]=x+'|'+nv});L.cats[x][+y]=nv}return 1}
+ if(a=='lsdel'){const old=L.cats[x][+y];if(confirm('Delete the lesson “'+old+'”? Its practicals move to “Other”.')){[...P.keys()].forEach(i=>{const p=place(i,W);if(p.s==x&&p.c==old)L.m[SL(i)]=x+'|'});L.cats[x].splice(+y,1)}return 1}
+ return 0}
+
+window.SLX={home,tabs,act,isAct:a=>ACTS.includes(a),assign:(s,v,W)=>{ensure(W);W.ls.m[s]=v},changed:()=>{try{const sb=$('#sb');if(sb)sb.innerHTML='';side()}catch(e){}checkNews()}};
+
+/* ---------- wire up ---------- */
+const _side=side;side=function(){const r=_side.apply(this,arguments);try{sidebar()}catch(e){}return r};
+const _load=load;load=function(i){const r=_load.apply(this,arguments);try{onOpen(+i)}catch(e){}return r};
+try{Bx.patch()}catch(e){}try{const sb=$('#sb');if(sb)sb.innerHTML='';side()}catch(e){}
+boot();
 })();
 </script>
 </body></html>
